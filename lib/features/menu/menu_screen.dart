@@ -168,7 +168,7 @@ class _MenuScreenState extends State<MenuScreen> {
           TextField(controller: _name, decoration: const InputDecoration(labelText: 'Nama menu', border: OutlineInputBorder())),
           const SizedBox(height: 12),
           DropdownButtonFormField<int>(
-            value: _formCat,
+            initialValue: _formCat,
             decoration: const InputDecoration(labelText: 'Kategori', border: OutlineInputBorder()),
             items: [for (final c in _cats) DropdownMenuItem(value: c.id, child: Text(c.name))],
             onChanged: (v) => setState(() => _formCat = v),
