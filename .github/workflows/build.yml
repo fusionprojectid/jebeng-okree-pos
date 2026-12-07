@@ -1,0 +1,24 @@
+# BELUM DIUJI. Membangun APK debug dan menjalankan tes. Aktif setelah repo ini di-push ke GitHub.
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable }
+      - name: Tes skema dan query SQL
+        run: |
+          python3 -I test_sql/test_schema_v1.py
+          python3 -I test_sql/test_queries_fase4.py
+      - name: Buat folder platform Android (jika belum ada)
+        run: '[ -d android ] || flutter create --platforms=android --project-name jebeng_okree_pos .'
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        with: { name: jebeng-okree-debug-apk, path: build/app/outputs/flutter-apk/app-debug.apk }
